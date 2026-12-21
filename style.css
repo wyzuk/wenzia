@@ -869,6 +869,29 @@ dialog small,
     font-size: 13px;
   }
 }
+/* Leave the public Netlify badge clear of the game controls. */
+html:has(script[src^="/.netlify/scripts/hud"]) footer {
+  bottom: max(64px, env(safe-area-inset-bottom));
+}
+@media (max-aspect-ratio: 1/1) {
+  html:has(script[src^="/.netlify/scripts/hud"]) .welcome {
+    bottom: max(16%, 126px);
+  }
+  html:has(script[src^="/.netlify/scripts/hud"]) #game {
+    padding-bottom: 60px;
+    --board: min(95vw, calc(52dvh - 24px));
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  html:has(script[src^="/.netlify/scripts/hud"]) footer {
+    bottom: var(--edge);
+  }
+  html:has(script[src^="/.netlify/scripts/hud"]) .player {
+    position: absolute;
+    right: 0;
+    bottom: 48px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::after {
