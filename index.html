@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#04211c" />
+    <title>Wenzia · Snake Adventure by Wyzuk</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/canopy.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="audio.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="scene"></div>
+    <div id="motes" aria-hidden="true"></div>
+    <main id="home">
+      <header>
+        <div class="brand" aria-label="A game by Wyzuk"><img src="assets/mark.svg" alt="" />Wyzuk</div>
+        <nav aria-label="Preferences">
+          <button class="glass circle sound" data-action="sound" aria-label="Mute sound"></button>
+          <button
+            class="glass circle"
+            data-icon="settings"
+            data-action="settings"
+            aria-label="Settings"
+          ></button>
+          <button
+            class="glass circle full"
+            data-icon="expand"
+            data-action="fullscreen"
+            aria-label="Full screen"
+          ></button>
+        </nav>
+      </header>
+      <section class="welcome">
+        <h1 aria-label="Wenzia">
+          <span aria-hidden="true"
+            >Wenz<span class="leaf-i"
+              >i<svg viewBox="0 0 60 50">
+                <defs>
+                  <linearGradient id="lime" x2="0.8" y2="1">
+                    <stop stop-color="#f2ffa3" />
+                    <stop offset="1" stop-color="#81ce35" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#lime)"
+                  d="M13 46Q8 16 56 4Q54 40 17 47Q25 31 41 19Q20 30 13 46"
+                /></svg></span
+            >a</span
+          >
+        </h1>
+        <div class="subtitle">Snake Adventure</div>
+        <div class="menu">
+          <button class="glass primary" data-action="play" data-icon="play" id="play">Play</button>
+          <button class="glass" data-action="levels" data-icon="levels">Levels</button>
+          <button class="glass" data-action="records" data-icon="trophy">Records</button>
+        </div>
+      </section>
+      <footer>
+        <button class="help" data-action="help" data-icon="help">How to play</button>
+        <div class="player glass">
+          <button id="song" data-action="music" aria-label="Play music">
+            <span class="eq"><i></i><i></i><i></i><i></i><i></i></span
+            ><span id="track">Emerald Drift</span>
+          </button>
+          <button class="next" data-action="skip" aria-label="Next track" data-icon="skip"></button>
+        </div>
+      </footer>
+    </main>
+    <main id="game" hidden>
+      <div class="hud">
+        <button class="glass circle" data-icon="home" data-action="home" aria-label="Main menu"></button>
+        <div class="location"><small id="world"></small><strong id="level"></strong></div>
+        <div class="stats glass">
+          <span><i class="item item0"></i><b id="goal"></b></span>
+          <span><i class="item item6"></i><b id="score"></b></span>
+        </div>
+        <button class="glass circle sound" data-action="sound" aria-label="Mute sound"></button>
+        <button class="glass circle" data-icon="pause" data-action="pause" aria-label="Pause"></button>
+      </div>
+      <div id="frame">
+        <canvas id="board" aria-label="Snake game. Use arrows, WASD or swipe to steer."></canvas>
+        <div id="notice" role="status"></div>
+      </div>
+      <div id="guide"></div>
+      <div id="directions" aria-label="Steer">
+        <button class="glass circle" data-dir="2" data-icon="left" aria-label="Left"></button>
+        <button class="glass circle" data-dir="3" data-icon="up" aria-label="Up"></button>
+        <button class="glass circle" data-dir="1" data-icon="down" aria-label="Down"></button>
+        <button class="glass circle" data-dir="0" data-icon="right" aria-label="Right"></button>
+      </div>
+    </main>
+    <dialog aria-labelledby="heading" class="glass" id="panel"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
