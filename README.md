@@ -1,6 +1,10 @@
 # Wenzia
 
-A jungle snake adventure by **Wyzuk** with 30 levels across five worlds. Open [index.html](index.html) in a modern browser to play. Keep the assets and scripts in the same folder. No installation, server or internet connection is required.
+**[Play Wenzia online](https://wenzia.netlify.app/)**
+
+A jungle snake adventure by **Wyzuk** with 30 levels across five worlds.
+
+To play offline, download the repository and open [index.html](index.html) in a modern browser. Keep the assets and scripts in the same folder.
 
 ## Play
 
